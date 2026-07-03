@@ -1,0 +1,108 @@
+---
+title: "Python Variables and Data Types Explained"
+sidebarTitle: "Variables & Types"
+description: "Learn how Python variables work and explore the four core data types: integers, floats, strings, and booleans — with hands-on examples from the course."
+---
+
+In Python, **a variable is something — or a value — that can change over time** ("Una variable es algo o un valor que puede cambiar en el tiempo"). Think of a variable as a labelled box: you give the box a name, put a value inside it, and you can swap that value out whenever you need to. No setup ceremony required — just write a name, an `=` sign, and the value you want to store.
+
+## The Four Core Data Types
+
+Python has four primitive data types you will use in almost every program you write. The table below maps each type to its Python keyword and shows the exact examples used in the course:
+
+| Type    | Keyword | Example value | What it represents               |
+|---------|---------|---------------|----------------------------------|
+| Integer | `int`   | `908`         | Whole numbers (no decimal point) |
+| Float   | `float` | `10.1`        | Numbers with a decimal point     |
+| String  | `str`   | `"Mario"`     | Text, wrapped in quotes          |
+| Boolean | `bool`  | `True`        | A truth value: `True` or `False` |
+
+## Variables in Action
+
+The snippet below is the first program from the course. It declares one variable of each type and prints them to the console:
+
+```python semana1/variables.py
+import os
+os.system('cls')
+
+#Una variable es algo o un valor que puede cambiar en el tiempo
+valora = 908
+#Imprime lo que esta en el parentesis
+print(valora)
+#los lenguajes tipados requieren saber que tipo de datos es
+valora = 908       #cualquier numero
+decimales = 10.1   #Cualquier numero con decimales
+nombre = "Mario"   #Cualquier texto
+confirmacion = True #Tipos booleans False o True
+print( valora)
+print( decimales)
+print( nombre )
+print( confirmacion)
+```
+
+Notice that `valora` starts as `908`, is printed once, and then is simply reassigned to `908` again — demonstrating that a variable's value **can be replaced at any point** during execution.
+
+## Python Is Dynamically Typed
+
+<Note>
+  Python is a **dynamically typed** language. You never have to declare the type of a variable before using it — Python figures out the type automatically from the value you assign. This is different from statically typed languages like Java or C++, where you must declare the type upfront.
+</Note>
+
+In statically typed languages the same four variables would need explicit type annotations:
+
+```python Statically typed equivalent (not valid Python)
+#Variables tipados
+#int    valora       = 908   #cualquier numero
+#double decimales    = 10.1  #Cualquier numero con decimales
+#string nombre       = "Mario" #Cualquier texto
+#boolean confirmacion = True  #Tipos booleans False o True
+```
+
+In Python you simply write the value and let the interpreter handle the rest — no `int`, `double`, `string`, or `boolean` keywords needed before the variable name.
+
+## Checking Your Python Version
+
+The course uses `sys.version` to inspect which major version of Python is running. This is a handy one-liner to add to any project's entry point:
+
+```python semana1/informacion.py
+#Importar una libreria de systema
+import sys
+
+#Print sirve para imprimir informacion
+print(sys.version[0])
+```
+
+`sys.version` returns the full version string (e.g. `"3.11.4 (default, ...)"`) and `[0]` slices just the first character — the **major version number** — so you get `3` printed to the console.
+
+## Quick Reference
+
+<CardGroup cols={2}>
+  <Card title="int — Integer" icon="hashtag">
+    Whole numbers, positive or negative, with no decimal point.
+    ```python
+    valora = 908
+    print(type(valora))  # <class 'int'>
+    ```
+  </Card>
+  <Card title="float — Floating Point" icon="percent">
+    Numbers that include a decimal point.
+    ```python
+    decimales = 10.1
+    print(type(decimales))  # <class 'float'>
+    ```
+  </Card>
+  <Card title="str — String" icon="quote-left">
+    Text wrapped in single or double quotes.
+    ```python
+    nombre = "Mario"
+    print(type(nombre))  # <class 'str'>
+    ```
+  </Card>
+  <Card title="bool — Boolean" icon="toggle-on">
+    Logical truth values: `True` or `False`.
+    ```python
+    confirmacion = True
+    print(type(confirmacion))  # <class 'bool'>
+    ```
+  </Card>
+</CardGroup>

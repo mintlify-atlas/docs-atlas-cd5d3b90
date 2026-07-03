@@ -1,0 +1,162 @@
+---
+title: "Arithmetic and Logical Operators in Python"
+sidebarTitle: "Operators"
+description: "Master Python arithmetic operators (+, -, *, /), comparison operators, and logical operators (and, or) with interactive input examples."
+---
+
+**Operators** are the symbols that tell Python what to *do* with your values. Whether you are adding two numbers, checking whether a password matches, or deciding if two conditions are both true at the same time, operators are the building blocks of every expression in the language. This page walks through the three operator families you will meet in Week 1: arithmetic, comparison, and logical.
+
+---
+
+## Section 1 — Arithmetic Operators
+
+The course introduces arithmetic operators through a practical program that asks the user to **type values at the keyboard** and then adds them together. This teaches two important skills at once: capturing user input with `input()` and converting that input from a string to a number with `int()`.
+
+```python semana1/operaciones.py
+#captura el valor del teclado
+#y lo asigna a una variable en este caso se
+#llama dato1
+dato1 = input("Ingresa cualquier valor1: ")
+dato2 = input("Ingresa cualquier valor2: ")
+dato3 = int(input("Ingresa cualquier valor3: "))
+#hablo acerca de lenguage no tipado
+dato1 = int(dato1)
+dato2 = int(dato2)
+
+resultado = dato1 + dato2 + dato3
+
+print("El usuario ingreso:", resultado)
+```
+
+<Tip>
+  `input()` **always returns a string**, even when the user types a number. Before you can do maths with it you must convert it: `int(dato1)` turns the string `"30"` into the integer `30`. You can do the conversion on the same line as the input call — `dato3 = int(input("..."))` — or in a separate step, as shown for `dato1` and `dato2` above.
+</Tip>
+
+### The Four Arithmetic Operators
+
+The course exercise asks you to implement all four operations. Here is what each one looks like, using the variables from the program above:
+
+| Operator | Name           | Example                  | Result |
+|----------|----------------|--------------------------|--------|
+| `+`      | Addition       | `variablea + variableb`  | `45`   |
+| `-`      | Subtraction    | `variablea - variableb`  | `15`   |
+| `*`      | Multiplication | `variablea * variableb`  | `450`  |
+| `/`      | Division       | `variablea / variableb`  | `2.0`  |
+
+The commented-out lines in the original file show how the instructor first demonstrated addition and subtraction with fixed values before moving on to `input()`:
+
+```python semana1/operaciones.py (commented examples)
+#30 manzanas + 15 manzanas
+# variablea = 30
+# variableb = 15
+# resultado = variablea + variableb
+# print( "La suma de", variablea, "+", variableb, "=" ,resultado, "manzanas" )
+
+# resultado = variablea - variableb
+# print( "La resta de", variablea, "-", variableb, "=" ,resultado, "manzanas" )
+```
+
+---
+
+## Section 2 — Comparison Operators
+
+Comparison operators evaluate a relationship between two values and always return a **boolean** (`True` or `False`). They are most useful inside `if` statements and logical expressions.
+
+| Operator | Meaning                  | Example              | Result  |
+|----------|--------------------------|----------------------|---------|
+| `==`     | Equal to                 | `1 == 1`             | `True`  |
+| `!=`     | Not equal to             | `1 != 2`             | `True`  |
+| `<`      | Less than                | `1 < 2`              | `True`  |
+| `>`      | Greater than             | `1 > 2`              | `False` |
+| `<=`     | Less than or equal to    | `1 <= 1`             | `True`  |
+| `>=`     | Greater than or equal to | `2 >= 3`             | `False` |
+
+The course shows that comparison works on **strings** as well as numbers — and that Python is case-sensitive:
+
+```python
+# resultado = "Texto" == "texto"   # False — case mismatch
+# resultado = "Texto" == "Texto"   # True  — exact match
+```
+
+---
+
+## Section 3 — Logical Operators
+
+Logical operators combine boolean expressions. Python provides two: `and` (both sides must be `True`) and `or` (at least one side must be `True`).
+
+### The `and` Operator
+
+`and` returns `True` only when **both** operands are `True`. If either side is `False`, the whole expression is `False`.
+
+**Truth table for `and`:**
+
+| Left    | Right   | Result  |
+|---------|---------|---------|
+| `True`  | `True`  | `True`  |
+| `True`  | `False` | `False` |
+| `False` | `True`  | `False` |
+| `False` | `False` | `False` |
+
+### The `or` Operator
+
+`or` returns `True` when **at least one** operand is `True`. It is only `False` when both sides are `False`.
+
+**Truth table for `or`:**
+
+| Left    | Right   | Result  |
+|---------|---------|---------|
+| `True`  | `True`  | `True`  |
+| `True`  | `False` | `True`  |
+| `False` | `True`  | `True`  |
+| `False` | `False` | `False` |
+
+### Logical Operators in Code
+
+The full program from the course demonstrates both operators, including a realistic **login / password check** using `and`:
+
+```python semana1/operadoreslogicos.py
+resultado = (1<11) and (21==2)
+#Un and de como resultado true, ambos extremos deben ser true
+print( resultado )
+
+resultado = True and True
+print("True and True")
+print( resultado )
+
+print(" True and False")
+resultado = True and False
+print( resultado )
+
+print("Login y password")
+resultado = ("password" == "password") and ("correo"=="correo")
+print( resultado )
+
+
+#Compuerta Logica u Operador Logico
+#Operador OR, es evaluar cada uno de sus extremos
+#para verficar que uno sea verdadero
+
+resultado = (1!=1) or (2!=2)
+print ( "(1==1) or (2!=2)")
+print(resultado)
+```
+
+Walk through each block:
+
+<Steps>
+  <Step title="Mixed and">
+    `(1<11) and (21==2)` — the left side is `True` (1 is less than 11) but the right side is `False` (21 does not equal 2). Because `and` requires **both** to be true, the result is `False`.
+  </Step>
+  <Step title="True and True">
+    Both sides are `True`, so the result is `True`.
+  </Step>
+  <Step title="True and False">
+    One side is `False`, so the result is `False`.
+  </Step>
+  <Step title="Login and password check">
+    `("password" == "password") and ("correo" == "correo")` — both strings match, so both sides are `True`, and the result is `True`. This is the fundamental pattern behind every login system.
+  </Step>
+  <Step title="or with two False values">
+    `(1!=1) or (2!=2)` — `1!=1` is `False` and `2!=2` is `False`. Both sides are `False`, so even `or` returns `False`.
+  </Step>
+</Steps>

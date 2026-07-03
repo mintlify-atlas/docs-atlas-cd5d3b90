@@ -1,0 +1,104 @@
+{
+  "projectType": "general",
+  "projectName": "Clases de Python",
+  "projectDescription": "A structured weekly Python programming course covering fundamentals from variables and data types through OOP, file handling, and database connectivity.",
+  "theme": "palm",
+  "primaryColor": "#3776AB",
+  "lightColor": "#FFD343",
+  "darkColor": "#1e4f7a",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Course Guide",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "setup"
+            ]
+          },
+          {
+            "group": "Week 1 — Python Basics",
+            "pages": [
+              "week1/variables-and-types",
+              "week1/operators-and-expressions",
+              "week1/lists-and-print"
+            ]
+          },
+          {
+            "group": "Week 2 — Control Flow",
+            "pages": [
+              "week2/conditionals",
+              "week2/loops",
+              "week2/exercises"
+            ]
+          },
+          {
+            "group": "Week 3 — Functions & OOP",
+            "pages": [
+              "week3/functions",
+              "week3/classes-and-objects",
+              "week3/regex-and-data-structures"
+            ]
+          },
+          {
+            "group": "Week 4 — Advanced Topics",
+            "pages": [
+              "week4/file-handling",
+              "week4/dictionaries-and-modules",
+              "week4/database-connectivity"
+            ]
+          },
+          {
+            "group": "Web Basics",
+            "pages": [
+              "web/html-fundamentals",
+              "web/html-elements"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Week-by-week structured Python curriculum",
+    "Variables, data types, and type conversion",
+    "Arithmetic, comparison, and logical operators",
+    "Lists, dictionaries, and JSON-like data structures",
+    "Conditional statements (if/elif/else)",
+    "Loops: for, foreach-style, and while",
+    "Functions with parameters and return values",
+    "Object-Oriented Programming with classes",
+    "Regular expressions with the re module",
+    "File handling: read, write, append, delete",
+    "CSV and SQL file operations",
+    "MySQL database connectivity with pymysql",
+    "Module imports and project structure",
+    "HTML fundamentals as a bonus web week"
+  ],
+  "publicApiSurface": [
+    "semana1/variables.py — variable declaration and basic types",
+    "semana1/operaciones.py — arithmetic operations with input()",
+    "semana1/operadoreslogicos.py — and/or logical operators",
+    "semana1/listadedatos.py — list creation and manipulation",
+    "semana1/personalizacionprint.py — string concatenation and print formatting",
+    "semana2/if.py — if/elif/else conditionals",
+    "semana2/for.py — for loop with range()",
+    "semana2/foreach.py — iterating over lists",
+    "semana3/funciones.py — defining and calling functions",
+    "semana3/clases.py — class with __init__, getters, and setters",
+    "semana3/calculadora.py — calculator class",
+    "semana3/while.py — while loop",
+    "Semana 2/expresionesregulares.py — re.search, re.findall, re.split, re.sub",
+    "Semana 2/lista.py — nested dictionaries and JSON-style objects",
+    "Semana 3/curso.py — Database class with pymysql CRUD operations",
+    "semana4/diccionario.py — dictionaries and list-of-dicts",
+    "semana4/archivos/archivocreador.py — file open modes: a, w, r",
+    "semana4/archivos/leer.py — CSV reading with csv module",
+    "semana4/archivos/borrararchivo.py — file deletion with os module",
+    "semana4/plantillamenu.py — function-based menu system",
+    "semana4/nuevomenus.py — class-based menu",
+    "semana4/prinicipal.py — module imports and application entry point"
+  ]
+}

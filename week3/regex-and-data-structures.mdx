@@ -1,0 +1,227 @@
+---
+title: "Regular Expressions and Nested Data Structures in Python"
+sidebarTitle: "Regex & Data"
+description: "Use Python's re module for pattern matching, search, split, and substitution. Build nested dictionaries and JSON-like objects with lists-of-dicts."
+---
+
+Text is everywhere in software — user input, log files, configuration values, API responses. Python's built-in **`re` module** gives you a powerful toolkit for searching, splitting, and transforming text using **regular expressions**: concise patterns that describe exactly what you are looking for. Whether you need to validate an email address, extract dates from a document, or clean up messy data, `re` handles it in a single function call. Alongside text processing, **dictionaries** and **lists of dictionaries** let you store structured, JSON-like data directly in Python — a skill that becomes essential the moment you start working with real-world APIs and databases.
+
+---
+
+## Section 1 — Regular Expressions with the `re` Module
+
+To use regular expressions you first import the `re` module. The course examples in `expresionesregulares.py` walk through the four most common operations — search, findall, split, and sub — on a single text string.
+
+### The source code in full
+
+```python Semana 2/expresionesregulares.py
+import re
+
+txt = "Clase 19 Abril nuevas clases 2024"
+# Impr normal
+print(txt)
+
+# Buscando palabras
+buscardor = re.search("^Clase.*Abril", txt)
+print(buscardor)
+
+# Muestra las coincidencias que encuentra con la palabra
+print(re.findall("se", txt))
+
+# Split
+print(re.split("\s", txt))
+
+# replace data, remplaza el caracter buscado,
+# por uno seleccionado por el usuario
+print(re.sub("a", "--------------", txt))
+
+evaluacion = re.search("^Clase.*Abril", txt)
+print(evaluacion.span())
+```
+
+### Walking through each operation
+
+<CodeGroup>
+```python re.search() — find a pattern
+import re
+
+txt = "Clase 19 Abril nuevas clases 2024"
+
+# ^ anchors the match to the start of the string
+# .* matches any characters in between
+buscardor = re.search("^Clase.*Abril", txt)
+print(buscardor)
+# <re.Match object; span=(0, 13), match='Clase 19 Abril'>
+```
+
+```python re.findall() — find all occurrences
+import re
+
+txt = "Clase 19 Abril nuevas clases 2024"
+
+# Returns a list of every occurrence of "se"
+print(re.findall("se", txt))
+# ['se', 'se']
+```
+
+```python re.split() — split on a pattern
+import re
+
+txt = "Clase 19 Abril nuevas clases 2024"
+
+# \s matches any whitespace character (space, tab, etc.)
+print(re.split("\s", txt))
+# ['Clase', '19', 'Abril', 'nuevas', 'clases', '2024']
+```
+
+```python re.sub() — replace matches
+import re
+
+txt = "Clase 19 Abril nuevas clases 2024"
+
+# Replaces every "a" with a long dash sequence
+print(re.sub("a", "--------------", txt))
+# 'Cl--------------se 19 Abril nuev--------------s cl--------------ses 2024'
+```
+
+```python .span() — get match position
+import re
+
+txt = "Clase 19 Abril nuevas clases 2024"
+
+evaluacion = re.search("^Clase.*Abril", txt)
+print(evaluacion.span())
+# (0, 13)
+```
+</CodeGroup>
+
+<Tip>
+  `re.search()` returns a **Match object** when the pattern is found, or **`None`** when it is not. Always check the return value before calling `.span()` or any other method on it — calling a method on `None` raises an `AttributeError`. The safe pattern is:
+
+  ```python
+  evaluacion = re.search("^Clase.*Abril", txt)
+  if evaluacion:
+      print(evaluacion.span())
+  else:
+      print("Pattern not found")
+  ```
+</Tip>
+
+### Common `re` functions — quick reference
+
+| Function | Signature | What it does | Returns |
+|---|---|---|---|
+| `re.search()` | `re.search(pattern, string)` | Scans through the string and returns the **first** location where the pattern matches | `Match` object or `None` |
+| `re.findall()` | `re.findall(pattern, string)` | Finds **all** non-overlapping matches of the pattern | `list` of strings |
+| `re.split()` | `re.split(pattern, string)` | Splits the string at every occurrence of the pattern | `list` of substrings |
+| `re.sub()` | `re.sub(pattern, repl, string)` | Replaces every match of the pattern with `repl` | New string |
+| `re.match()` | `re.match(pattern, string)` | Like `search`, but only matches at the **start** of the string | `Match` object or `None` |
+
+---
+
+## Section 2 — Dictionaries and Nested Dictionaries
+
+A Python **dictionary** stores key-value pairs and is the natural way to represent a structured record — much like a JSON object. `lista.py` shows how to build a flat dictionary, a standalone nested dictionary, and then embed one inside the other.
+
+```python Semana 2/lista.py
+# Esto es un arreglo de datos
+mylista = [0, 1, 2, 3, 4, 5]
+
+direccion = {
+    'Direccion': "Costa Rica",
+    'Provincia': 'SJ',
+    'Canton': 'SJ',
+    'Ciudad': 'Sabana'
+}
+
+diccionarioJson = {
+    'nombre': 'Mario',
+    'Apellido': 'Jimenez',
+    'Telefono': '61383453',
+    'MyLista': [0, 1, 2, 3, 4, 5],
+    'Direccion': direccion          # nested dictionary
+}
+
+test = {
+    "id": "20",
+    "name": "Otro",
+    "email": "Usuario@g.c",
+    "password": "93dfcaf3d923ec47edb8580667473987"
+}
+
+print(test)
+
+# print(diccionarioJson['nombre'])
+
+# for keylista in diccionarioJson:
+#     # print('Keylista: ', diccionarioJson[keylista])
+```
+
+**Key points:**
+
+- `direccion` is an ordinary flat dictionary representing an address.
+- `diccionarioJson` embeds `direccion` as the value for its `'Direccion'` key — giving you a **nested dictionary**.
+- `'MyLista'` shows that dictionary values can be **any Python type**, including lists.
+- `test` resembles a typical user record you might receive from a REST API — string IDs, emails, and hashed passwords all stored as key-value pairs.
+
+### Accessing values
+
+```python
+# Top-level key
+print(diccionarioJson['nombre'])        # Mario
+
+# Nested key (two levels deep)
+print(diccionarioJson['Direccion']['Ciudad'])   # Sabana
+
+# Iterating over all keys
+for keylista in diccionarioJson:
+    print('Keylista: ', diccionarioJson[keylista])
+```
+
+---
+
+## Section 3 — Lists of Dictionaries
+
+Combining a **list** with **dictionaries** gives you a collection of records — think of a database table where each row is a dictionary and all rows live in a list. The `lista.py` source defines two individual dictionaries (`mydiccionario` and `mydiccionario2`) and groups them into a single list, then iterates over it.
+
+The pattern demonstrated in the course mirrors the structure used by `test` and `diccionarioJson` above:
+
+```python Semana 2/lista.py
+mydiccionario = {
+    'nombre': 'Mario',
+    'Apellido': 'Jimenez',
+    'Telefono': '61383453'
+}
+
+mydiccionario2 = {
+    'nombre': 'Isaac',
+    'Apellido': 'Jimenez',
+    'Telefono': '88884444'
+}
+
+# A list whose elements are dictionaries
+soyarreglo = [mydiccionario, mydiccionario2]
+
+# Iterate over the list; each element is a dictionary
+for item in soyarreglo:
+    print(item['nombre'], item['Apellido'])
+```
+
+<Note>
+  This **list-of-dictionaries** pattern is exactly what you get back from most REST APIs — a JSON array where every element is an object. Learning to iterate over it with a `for` loop and access individual fields by key is a fundamental Python skill that applies directly to real web development work.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Flat dictionary" icon="table-list">
+    Key-value pairs at a single level. Access values with `dict['key']`.
+  </Card>
+  <Card title="Nested dictionary" icon="layer-group">
+    A dictionary whose value is another dictionary. Access with `dict['outer']['inner']`.
+  </Card>
+  <Card title="List of dictionaries" icon="list">
+    A list where each element is a dictionary — perfect for collections of records. Iterate with `for item in mylist`.
+  </Card>
+  <Card title="Mixed values" icon="code">
+    Dictionary values can be strings, numbers, lists, or other dictionaries — just like JSON.
+  </Card>
+</CardGroup>

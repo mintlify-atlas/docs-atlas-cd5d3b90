@@ -1,72 +1,76 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Clases de Python",
+  "theme": "palm",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
-  },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "primary": "#3776AB",
+    "light": "#FFD343",
+    "dark": "#1e4f7a"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/marioaje/Python"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/marioaje/Python"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Course Guide",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "setup"
+            ]
+          },
+          {
+            "group": "Week 1 — Python Basics",
+            "pages": [
+              "week1/variables-and-types",
+              "week1/operators-and-expressions",
+              "week1/lists-and-print"
+            ]
+          },
+          {
+            "group": "Week 2 — Control Flow",
+            "pages": [
+              "week2/conditionals",
+              "week2/loops",
+              "week2/exercises"
+            ]
+          },
+          {
+            "group": "Week 3 — Functions & OOP",
+            "pages": [
+              "week3/functions",
+              "week3/classes-and-objects",
+              "week3/regex-and-data-structures"
+            ]
+          },
+          {
+            "group": "Week 4 — Advanced Topics",
+            "pages": [
+              "week4/file-handling",
+              "week4/dictionaries-and-modules",
+              "week4/database-connectivity"
+            ]
+          },
+          {
+            "group": "Web Basics",
+            "pages": [
+              "web/html-fundamentals",
+              "web/html-elements"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

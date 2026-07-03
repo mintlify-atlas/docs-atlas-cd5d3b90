@@ -1,0 +1,212 @@
+---
+title: "Dictionaries, Arrays, and Python Module Imports"
+sidebarTitle: "Dicts & Modules"
+description: "Work with Python dictionaries and list-of-dicts for structured data. Learn to split code into modules and import functions and classes across files."
+---
+
+As your programs grow, two needs emerge together: a way to represent **structured data** (more expressive than a plain list), and a way to **organise code** across multiple files so the project stays maintainable. Python addresses both with *dictionaries* and its *module system*. Dictionaries let you store named fields in a single object — much like a database row — while modules let you write a function or class once and reuse it anywhere by importing it.
+
+---
+
+## Dictionary Basics
+
+A dictionary (`dict`) maps **keys** to **values**. Keys are almost always strings; values can be any Python type. You create one with curly braces and access individual fields by their key name inside square brackets.
+
+```python title="semana4/diccionario.py"
+class diccionario:
+
+    def __init__(self):
+       self.listadatos = []
+
+    def muestredatos(self):
+        return self.listadatos
+
+
+# diccionario es aquel que agrupa n cantidad de valores
+sopyvariable = "mario"
+
+mydiccionario = {
+    "nombre": sopyvariable,
+    "apellido": "Jimenez",
+    "estado": True
+}
+
+# casado
+mydiccionario2 = {
+    "nombre": "Isaac",
+    "casado": True,
+    "apellido": "Jimenez",
+    "estado": True,
+    "fecha": "2023"
+}
+```
+
+Access any value by passing its key as a string index:
+
+```python
+print(mydiccionario["nombre"])   # mario
+print(mydiccionario2["fecha"])   # 2023
+```
+
+Dictionaries are **unordered** in concept (though Python 3.7+ preserves insertion order) and each key must be unique within the same dictionary.
+
+---
+
+## List of Dictionaries
+
+A list of dictionaries is one of the most common Python patterns for working with tabular-style data — the same idea behind a JSON array or a database result set. Each element in the list is a complete dictionary representing one *record*.
+
+```python title="semana4/diccionario.py"
+arreglo = [
+    "Mario",
+    True,
+    "2023",
+    True,
+    "Jimenez"
+]
+
+arreglo2 = [
+    "Isaac",
+    "Jimenez",
+    True,
+    "2023",
+    True
+]
+
+arreglos = [arreglo, arreglo2]
+
+soyarreglo = [mydiccionario, mydiccionario2]
+
+# un arreglo es un matriz unidimensional, que permite almacenar datos
+# arreglo[0 ,"mario"]
+
+# list de diccionario es una matriz multidimensional
+
+for item in soyarreglo:
+    print("Key o elemento de la lista", item["apellido"])
+```
+
+The `for` loop iterates over `soyarreglo`. Each `item` is a full dictionary, so you retrieve the `"apellido"` field the same way you would on a standalone dict. The output will be:
+
+```
+Key o elemento de la lista Jimenez
+Key o elemento de la lista Jimenez
+```
+
+---
+
+## Arrays / Lists vs. Dictionaries
+
+Both structures store collections of values, but they serve different purposes. The code above includes both a plain list (`arreglo`) and a dictionary (`mydiccionario`) holding data about the same person, which makes the contrast easy to see.
+
+| Feature | List (`arreglo`) | Dictionary (`mydiccionario`) |
+|---------|-----------------|------------------------------|
+| Access  | By integer index — `arreglo[0]` → `"Mario"` | By string key — `mydiccionario["nombre"]` → `"mario"` |
+| Order   | Always ordered; index 0 is always first | Insertion-ordered (Python 3.7+), but accessed by key |
+| Readability | Low — you must remember what each index means | High — keys are self-documenting labels |
+| Flexibility | All elements treated the same | Each key-value pair is independent |
+| Best for | Sequences of uniform values | Records with named fields (like a row of data) |
+
+<Note>
+  Use a **list** when the position of each element carries meaning or when you have a homogeneous sequence (e.g., a list of numbers to sum). Use a **dictionary** when each value has a name and you want to look it up by that name rather than by position.
+</Note>
+
+---
+
+## Module Imports
+
+Once a project grows beyond one file, splitting code into **modules** keeps each file focused. A module is simply a `.py` file. Python offers three ways to pull another module's contents into the current file, all demonstrated in `prinicipal.py`.
+
+<Steps>
+  <Step title="Named import — import a single function">
+    ```python
+    from plantillamenu import mostrarmenu
+    ```
+    Only `mostrarmenu` is brought into the current namespace. `mostrarmenu2` and `mostrarmenu3` are not available.
+  </Step>
+  <Step title="Wildcard import — import everything">
+    ```python
+    from funciones import *
+    ```
+    Every public function defined in `funciones.py` becomes directly available. Here that gives us `saludos()` and `menuprincipal()`.
+  </Step>
+  <Step title="Module import — import the whole file as an object">
+    ```python
+    import nuevomenus
+    ```
+    The module itself becomes an object. You access its contents with dot notation: `nuevomenus.nuevomenus()`.
+  </Step>
+</Steps>
+
+Putting it all together, `prinicipal.py` is the **entry point** — it wires together the three modules and calls each one:
+
+```python title="semana4/prinicipal.py"
+# Se le conoce como librerias (Son class), modulos (Clases), funciones
+
+from plantillamenu import mostrarmenu
+from funciones import *
+import nuevomenus
+
+saludos()
+print(mostrarmenu())
+testdevariable = nuevomenus.nuevomenus()
+
+# en el principal creo la interfaz grafica.
+```
+
+### The modules being imported
+
+<CodeGroup>
+
+```python title="semana4/plantillamenu.py"
+def mostrarmenu():
+    return "Soy un menu"
+
+def mostrarmenu2():
+    return "Soy un menu 2"
+
+def mostrarmenu3():
+    return "Soy un menu3"
+
+
+class Menu:
+    def __init__(self):
+        self.dato = ""
+```
+
+```python title="semana4/funciones.py"
+def saludos():
+    print("Saludos")
+
+def menuprincipal():
+    while (Opcion != 0):
+        print("Estoy dentro")
+        Opcion = int(input("Ingrese 0 para salir o 1 para continuar"))
+```
+
+```python title="semana4/nuevomenus.py"
+class nuevomenus:
+    def __init__(self):
+        print("estoy en nuevomenus")
+
+    def mostrarnuevomenus():
+        return "Soy un menu nuevomenus"
+```
+
+</CodeGroup>
+
+When `prinicipal.py` runs, the output is:
+
+```
+Saludos
+Soy un menu
+estoy en nuevomenus
+```
+
+<Tip>
+  Prefer **explicit imports** (`from module import name`) over wildcard imports (`from module import *`) in production code. Explicit imports make it immediately clear where each name comes from, prevent accidental name collisions, and make code easier to read and refactor. Wildcards are convenient for quick experiments but can create hard-to-debug surprises in larger codebases.
+</Tip>
+
+<Note>
+  The first time Python imports a module it compiles it to bytecode and saves the result in a `__pycache__/` directory next to the source file (e.g. `__pycache__/plantillamenu.cpython-311.pyc`). This folder is generated **automatically** — you do not need to create it yourself. On subsequent runs Python reuses the cached bytecode if the source file has not changed, making startup faster. It is safe to add `__pycache__/` to your `.gitignore` so it is not committed to version control.
+</Note>
