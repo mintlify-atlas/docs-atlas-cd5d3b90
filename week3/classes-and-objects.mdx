@@ -1,7 +1,7 @@
 ---
 title: "Object-Oriented Programming: Classes and Objects in Python"
 sidebarTitle: "Classes & Objects"
-description: "Build Python classes with __init__, instance attributes, getter methods, and setter methods. Covers the persona class and a calculator class from the course."
+description: "Build Python classes with __init__, instance attributes, and getter and setter methods, using the persona and calculadora classes from the course."
 ---
 
 Object-Oriented Programming (OOP) is a programming paradigm that organises code around real-world entities. As the course source code describes it, a class is **"un segmento de codigo que nos permite simplificar el desarrollo, reutilizar codigo"** — a segment of code that lets you simplify development and reuse logic. Instead of writing separate variables and functions for every person, every product, or every calculation, you define a **class** once and then create as many **objects** (instances) of that class as you need.
@@ -200,11 +200,14 @@ nuevavariable.resultado
 
 Key observations about this class:
 
-- **`__int__` vs `__init__`** — note that the initialiser here is named `__int__` (a typo for `__init__`). This means `self.resultado` is never automatically set to `0.0` when a new object is created. This is a common beginner mistake to watch out for: the correct special method name is `__init__`.
-- **`suma(self, valor1)`** uses `+=` to add `valor1` to `self.resultado`, accumulating a running total across multiple calls.
+- **`__int__` vs `__init__`** — the initialiser here is named `__int__` (a typo for `__init__`). Because `__int__` is not the constructor, `self.resultado` is **never** automatically set to `0.0` when a new object is created. The correct special method name is `__init__`.
+- **`suma(self, valor1)`** accepts exactly **one** extra argument and uses `+=` to add it to `self.resultado`, accumulating a running total across multiple calls.
 - **`retornarresultado(self)`** uses `return` to hand the total back to the caller — making the result usable elsewhere in the program.
-- The script creates an instance (`nuevavariable = calculadora()`), passes two values to `suma`, and then accesses `nuevavariable.resultado` directly.
+- The script at the bottom contains two bugs carried over from the source: `__int__` is never invoked, and `nuevavariable.suma(capturavalor1, capturavalor2)` passes **two** arguments to a method that only accepts **one**, which raises a `TypeError` at runtime.
 
 <Warning>
-  Using `__int__` instead of `__init__` means the constructor is never called. Always double-check the spelling of dunder methods — `__init__`, `__str__`, `__repr__` — as a single character typo can silently skip important setup code.
+  The source file `semana3/calculadora.py` contains two bugs worth noting:
+
+  1. **`__int__` instead of `__init__`** — the constructor dunder is misspelled, so `self.resultado` is never initialised. Always double-check the spelling of dunder methods (`__init__`, `__str__`, `__repr__`).
+  2. **`suma` called with two arguments** — `suma(self, valor1)` only accepts one value, but the script calls `nuevavariable.suma(capturavalor1, capturavalor2)`. This raises a `TypeError: suma() takes 2 positional arguments but 3 were given`. The fix is either to add a `valor2` parameter to the method, or to call `suma` once per value.
 </Warning>

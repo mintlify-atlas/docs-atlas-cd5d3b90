@@ -180,35 +180,46 @@ for keylista in diccionarioJson:
 
 ---
 
-## Section 3 — Lists of Dictionaries
+## Section 3 — Lists and Mixed-Type Dictionary Values
 
-Combining a **list** with **dictionaries** gives you a collection of records — think of a database table where each row is a dictionary and all rows live in a list. The `lista.py` source defines two individual dictionaries (`mydiccionario` and `mydiccionario2`) and groups them into a single list, then iterates over it.
-
-The pattern demonstrated in the course mirrors the structure used by `test` and `diccionarioJson` above:
+Python lists can hold any type of value, including dictionaries. The `lista.py` source shows this directly: `mylista` is a plain list of integers, and `diccionarioJson` embeds it as the value for the `'MyLista'` key alongside strings and a nested dictionary.
 
 ```python Semana 2/lista.py
-mydiccionario = {
-    'nombre': 'Mario',
-    'Apellido': 'Jimenez',
-    'Telefono': '61383453'
+# Esto es un arreglo de datos
+mylista = [0, 1, 2, 3, 4, 5]
+
+# print(mylista)
+```
+
+When a list lives inside a dictionary, you access it the same way as any other value and can then index or iterate it normally:
+
+```python
+# Access the embedded list
+print(diccionarioJson['MyLista'])       # [0, 1, 2, 3, 4, 5]
+
+# Iterate over the embedded list
+for numero in diccionarioJson['MyLista']:
+    print(numero)
+
+# Access the nested Direccion dictionary
+print(diccionarioJson['Direccion']['Ciudad'])   # Sabana
+```
+
+The `test` dictionary in the source file models a typical user record — the kind returned by a REST API or stored in a database:
+
+```python Semana 2/lista.py
+test = {
+    "id": "20",
+    "name": "Otro",
+    "email": "Usuario@g.c",
+    "password": "93dfcaf3d923ec47edb8580667473987"
 }
 
-mydiccionario2 = {
-    'nombre': 'Isaac',
-    'Apellido': 'Jimenez',
-    'Telefono': '88884444'
-}
-
-# A list whose elements are dictionaries
-soyarreglo = [mydiccionario, mydiccionario2]
-
-# Iterate over the list; each element is a dictionary
-for item in soyarreglo:
-    print(item['nombre'], item['Apellido'])
+print(test)
 ```
 
 <Note>
-  This **list-of-dictionaries** pattern is exactly what you get back from most REST APIs — a JSON array where every element is an object. Learning to iterate over it with a `for` loop and access individual fields by key is a fundamental Python skill that applies directly to real web development work.
+  Notice that all values in `test` are **strings**, including `"id"` and `"password"`. This mirrors how JSON data arrives from a REST API — even numbers are often transmitted as strings and must be converted with `int()` or `float()` before you can perform arithmetic on them.
 </Note>
 
 <CardGroup cols={2}>
@@ -218,8 +229,8 @@ for item in soyarreglo:
   <Card title="Nested dictionary" icon="layer-group">
     A dictionary whose value is another dictionary. Access with `dict['outer']['inner']`.
   </Card>
-  <Card title="List of dictionaries" icon="list">
-    A list where each element is a dictionary — perfect for collections of records. Iterate with `for item in mylist`.
+  <Card title="Embedded list" icon="list">
+    A dictionary value can be a list. Access with `dict['key']` then index or iterate normally.
   </Card>
   <Card title="Mixed values" icon="code">
     Dictionary values can be strings, numbers, lists, or other dictionaries — just like JSON.
